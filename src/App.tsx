@@ -17,6 +17,7 @@ export default function App() {
   } = useGameLoop();
 
   const [cheatClicks, setCheatClicks] = useState(0);
+  const [is3DMode, setIs3DMode] = useState(false);
 
   const handleLogoClick = () => {
     setCheatClicks(prev => {
@@ -45,6 +46,12 @@ export default function App() {
           </div>
         </div>
         <div className="flex gap-3 md:gap-6 items-center">
+          <button 
+            onClick={() => setIs3DMode(!is3DMode)}
+            className="bg-[#e5e5d8] text-[#5A5A40] hover:bg-[#d6d6c8] px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-wider transition-colors shadow-inner"
+          >
+            {is3DMode ? '2D View' : '3D View'}
+          </button>
           <div className="bg-[#fdfdfb] border border-[#e5e5d8] rounded-full py-1.5 md:py-2 px-4 md:px-6 flex items-center gap-3 shadow-inner">
             <span className="text-[#5A5A40] font-bold text-base md:text-lg">{formatMoney(state.money)}</span>
             <div className="w-6 h-6 bg-[#d97706] rounded-full flex items-center justify-center text-white text-[10px] font-bold">$</div>
@@ -70,8 +77,8 @@ export default function App() {
               <RotateCcw size={14} /> Hard Reset
             </button>
           </div>
-          <div className="flex-1">
-            <StoreFloor state={state} onManualClick={manualClick} />
+          <div className="flex-1 relative">
+            <StoreFloor state={state} onManualClick={manualClick} is3DMode={is3DMode} />
           </div>
         </section>
 
