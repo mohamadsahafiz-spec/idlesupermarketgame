@@ -1,0 +1,6 @@
+{
+  "name": "Idle Supermarket",
+  "description": "An idle incremental game where you build and upgrade a supermarket empire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
